@@ -4,6 +4,13 @@ dist-ssr
 *.local
 .DS_Store
 
+# Env: bloqueia qualquer .env com segredo real; só os exemplos/IDs públicos abaixo
+# ficam versionados de propósito. NUNCA versione segredos de servidor (sem prefixo VITE_).
+.env
+.env.*
+!.env.example
+!.env.production
+
 # Vite / PWA
 dev-dist
 
