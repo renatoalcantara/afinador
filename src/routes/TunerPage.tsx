@@ -9,6 +9,7 @@ import { useSettings } from '../context/SettingsContext'
 import { useTuner } from '../hooks/useTuner'
 import { trackEvent } from '../lib/analytics/analytics'
 import { getActiveTuning, getInstrument } from '../lib/instruments/instruments'
+import { detectInAppBrowser } from '../lib/platform/inAppBrowser'
 
 export function TunerPage() {
   const { instrumentId, setInstrumentId, tuningId, setTuningId, mode, a4 } = useSettings()
@@ -27,6 +28,13 @@ export function TunerPage() {
   useEffect(() => {
     setManualStringIndex(null)
   }, [instrumentId, tuningId])
+
+  // Navegador embutido (LinkedIn, Instagram…): o microfone costuma ser bloqueado.
+  // Registra uma vez para medir quantos usuários chegam por esse caminho.
+  useEffect(() => {
+    const inApp = detectInAppBrowser()
+    if (inApp) trackEvent('inapp_browser', { app: inApp.name })
+  }, [])
 
   // Se a permissão do microfone já foi concedida, inicia sozinho (sem re-perguntar).
   useEffect(() => {
